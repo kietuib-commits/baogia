@@ -864,7 +864,10 @@ function printContractWindow(){
     .doc thead{display:table-header-group}
     .doc tr{break-inside:avoid;page-break-inside:avoid}
     .pvm,header{display:none !important}
-  </style></head><body><div id="ctPreview">${html}</div>
+    #ctPreview::before{display:none !important}
+    .wmark{position:fixed;top:50%;left:50%;width:120mm;height:72mm;transform:translate(-50%,-50%);background:var(--wm) center/contain no-repeat;opacity:.12;z-index:0;pointer-events:none}
+    #ctPreview{position:relative;z-index:1}
+  </style></head><body><div class="wmark"></div><div id="ctPreview">${html}</div>
   <script>window.addEventListener("load",function(){setTimeout(function(){window.focus();window.print();},300);});<\/script></body></html>`);
   w.document.close();
   printBusy = false;
